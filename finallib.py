@@ -1,6 +1,7 @@
 #Functions that are implemented in Part 1 and imported
 import numpy as np
 from scipy.special import erfc
+from scipy.integrate import trapezoid
 
 #Calculates the area under the standard normal curve to the right of x by calculating the probability that the standard normal is greater than x
 #Q(x) = P(Z > x) for Z ~ N(0,1), vectorized
@@ -56,9 +57,7 @@ def roc_curve_from_scores(s0, s1):
     fp = fp[last_of_tie]
     pd = np.r_[0.0, tp / s1.size]
     pfa = np.r_[0.0, fp / s0.size]
-    pd = np.r_[pd, 1.0]
-    pfa = np.r_[pfa, 1.0]
-    auc = float(np.trapz(pd, pfa))
+    auc = float(trapezoid(pd, x=pfa))
     return pfa, pd, auc
 
 #Calculates the fraction of decisions that disagree with binary truth labels
