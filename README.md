@@ -8,4 +8,4 @@ Andy: Step 3, bonus A and C, Part 2: Monte Carlo verifications
 Seed value: 1124975526
 Runtime: 
 Part 1: 62 seconds
-Part 2: 9 seconds 
+Part 2: 11 seconds 
